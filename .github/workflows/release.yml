@@ -1,0 +1,60 @@
+name: Release Obsidian Plugin
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20.x"
+
+      - name: Build
+        run: |
+          npm install
+          npm run build
+
+      - name: Create Release Package
+        run: npm run zip
+
+      - name: Create Release
+        id: create_release
+        uses: softprops/action-gh-release@v1
+        with:
+          name: Pixel Planets ${{ github.ref_name }}
+          draft: false
+          prerelease: false
+          body: |
+            ## Pixel Planets ${{ github.ref_name }}
+
+            ### Installation
+            Download `pixel-planets.zip` below and extract to your vault's `.obsidian/plugins/pixel-planets/` folder.
+
+            ### Files
+            - `main.js` - Plugin code
+            - `manifest.json` - Plugin manifest  
+            - `styles.css` - Plugin styles
+
+            ### Manual Install
+            ```bash
+            cd YOUR_VAULT/.obsidian/plugins/
+            mkdir -p pixel-planets
+            cd pixel-planets
+            # Download and extract zip
+            ```
+          files: |
+            pixel-planets.zip
+            main.js
+            manifest.json
+            styles.css
