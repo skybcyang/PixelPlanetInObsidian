@@ -1,0 +1,245 @@
+/* Pixel Planets Plugin Styles */
+
+/* Outer modal container width control */
+.pixel-planets-modal-container {
+  width: 1100px !important;
+  min-width: 1100px !important;
+  max-width: 95vw !important;
+}
+
+.pixel-planets-modal-container .modal-content {
+  width: 100% !important;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Content area */
+.pixel-planets-modal {
+  width: 100%;
+}
+
+.pixel-planets-container {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.pixel-planets-preview {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-secondary);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  cursor: crosshair;
+}
+
+.pixel-planets-preview canvas {
+  max-width: 300px;
+  max-height: 300px;
+  width: 100%;
+  height: auto;
+}
+
+.pixel-planets-preview-hint {
+  position: absolute;
+  bottom: 5px;
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.pixel-planets-controls {
+  flex: 1 1 auto;
+  min-width: 550px;
+  max-width: none;
+}
+
+.pixel-planets-controls .setting-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex-wrap: nowrap;
+}
+
+.pixel-planets-controls .setting-item-info {
+  flex: 0 0 auto;
+  min-width: 80px;
+}
+
+.pixel-planets-controls .setting-item-control {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pixel-planets-controls .setting-item-control input[type="range"] {
+  width: 100%;
+  min-width: 120px;
+}
+
+.pixel-planets-controls .setting-item-control input[type="text"] {
+  min-width: 60px;
+  max-width: 120px;
+}
+
+.pixel-planets-controls .setting-item:last-child {
+  border-bottom: none;
+}
+
+.pixel-planets-colors {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 2px solid var(--background-modifier-border);
+}
+
+.pixel-planets-colors-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pixel-planets-colors-header h4 {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.pixel-planets-color-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pixel-planets-color-actions button {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.pixel-planets-colors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.pixel-planets-color-row {
+  padding: 2px 0;
+}
+
+.pixel-planets-color-row .setting-item {
+  padding: 2px 0;
+  border: none;
+}
+
+.pixel-planets-color-row .setting-item-name {
+  font-size: 11px;
+}
+
+.pixel-planets-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 2px solid var(--background-modifier-border);
+  flex-wrap: wrap;
+}
+
+.pixel-planets-buttons button {
+  flex: 1;
+  min-width: 100px;
+}
+
+/* Dialog styles */
+.pixel-planets-dialog-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+
+.pixel-planets-export-progress {
+  margin: 16px 0;
+}
+
+.pixel-planets-progress-bar {
+  width: 100%;
+  height: 20px;
+  background: var(--background-modifier-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.pixel-planets-progress-fill {
+  height: 100%;
+  background: var(--interactive-accent);
+  transition: width 0.1s;
+}
+
+/* Settings tab styles */
+.pixel-planets-setting-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Canvas pixel art rendering */
+.pixel-planet-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Responsive adjustments */
+@media (max-width: 700px) {
+  .pixel-planets-container {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pixel-planets-preview {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .pixel-planets-preview canvas {
+    max-width: 200px;
+    max-height: 200px;
+  }
+
+  .pixel-planets-controls {
+    width: 100%;
+    min-width: unset;
+    max-width: none;
+  }
+
+  .pixel-planets-colors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pixel-planets-buttons {
+    flex-direction: column;
+  }
+
+  .pixel-planets-buttons button {
+    width: 100%;
+  }
+}
+
+/* Extra wide screens */
+@media (min-width: 1400px) {
+  .pixel-planets-modal-container {
+    width: 1300px !important;
+    min-width: 1300px !important;
+  }
+
+  .pixel-planets-preview canvas {
+    max-width: 400px;
+    max-height: 400px;
+  }
+}

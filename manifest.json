@@ -1,0 +1,11 @@
+{
+	"id": "pixel-planets",
+	"name": "Pixel Planets",
+	"version": "2.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Generate pixel-art style planets using WebGL shaders",
+	"author": "PixelPlanets",
+	"authorUrl": "",
+	"fundingUrl": "",
+	"isDesktopOnly": false
+}
